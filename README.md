@@ -16,7 +16,7 @@ Signing-certificate fingerprints are intentionally not published on the public p
 
 ## Publish the APK
 
-Create a public GitHub Release in this repository with tag `v3.5.0`, attach the exact file `app-arm64-v8a.apk`, and publish. The page automatically discovers the latest release asset through the GitHub Releases API and enables a direct asset download. The current portal intentionally keeps downloads disabled until that asset exists.
+A public GitHub Release is currently published under tag `Main` with `jarvis-pro-3.5.0-arm64-only.3.zip`. The portal detects either the raw APK or this ZIP archive through the GitHub Releases API. When the ZIP is downloaded, extract `app-arm64-v8a.apk` before installing. For future releases, prefer attaching the APK directly so visitors can install without extracting an archive.
 
 ## GitHub Pages
 
