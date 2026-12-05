@@ -27,4 +27,21 @@ if(!reduced){
   resize();const ro=new ResizeObserver(resize);ro.observe(world);document.addEventListener('visibilitychange',()=>{active=!document.hidden;if(active&&!frame)frame=requestAnimationFrame(draw);});frame=requestAnimationFrame(draw);
  }
 }
+
+ // Cinematic signature-line reveal; original Telugu-English copy stays readable without motion.
+ const signature=document.querySelector('.dialogue-strip');
+ if(signature&&!reduced){
+  const quoteObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('quote-live');quoteObserver.unobserve(entry.target);}
+  }),{threshold:.35});
+  quoteObserver.observe(signature);
+ }
+ // Give section labels a restrained staggered entrance.
+ if(!reduced){
+  document.querySelectorAll('.system-card,.cap-card,.integration-row,.playbook-item,.step').forEach((el,i)=>{
+   el.style.setProperty('--card-order',String(i%6));
+   el.classList.add('cinema-card');
+  });
+ }
+
 release()})();
