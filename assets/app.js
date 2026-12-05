@@ -1,16 +1,35 @@
-const expected="app-arm64-v8a.apk",repo="mokshith7777/Jarvis-Apk";
+const expectedApk="app-arm64-v8a.apk",expectedArchive="jarvis-pro-3.5.0-arm64-only.3.zip",repo="mokshith7777/Jarvis-Apk";
 const $=s=>document.querySelector(s),fmt=n=>Number(n||0).toLocaleString(),size=n=>n?((n/1048576).toFixed(2)+" MiB"):"—";
 async function loadRelease(){
  let release=null;
- try{const res=await fetch("https://api.github.com/repos/"+repo+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}});if(res.ok){const data=await res.json(),asset=(data.assets||[]).find(a=>a.name===expected);if(asset)release={tag:data.tag_name,name:data.name||data.tag_name,date:data.published_at,body:data.body||"",asset,url:data.html_url};}}catch(e){console.warn("Release API unavailable",e)}
+ try{
+  const res=await fetch("https://api.github.com/repos/"+repo+"/releases/latest",{headers:{Accept:"application/vnd.github+json"}});
+  if(res.ok){
+   const data=await res.json(),assets=data.assets||[];
+   const asset=assets.find(a=>a.name===expectedApk)||assets.find(a=>a.name===expectedArchive)||assets.find(a=>/\.zip$/i.test(a.name)&&/jarvis|3[.-]5[.-]0/i.test(a.name));
+   if(asset)release={tag:data.tag_name,name:data.name||data.tag_name,date:data.published_at,body:data.body||"",asset,url:data.html_url,isArchive:/\.zip$/i.test(asset.name)};
+  }
+ }catch(e){console.warn("Release API unavailable",e)}
+ if(!release){
+  try{
+   const fallback=await fetch("release.json").then(r=>r.ok?r.json():null);
+   if(fallback?.published&&fallback?.assetUrl)release={tag:fallback.tag,name:"JARVIS PRO "+fallback.version,asset:{name:fallback.assetFilename||expectedArchive,size:fallback.assetSizeBytes||0,browser_download_url:fallback.assetUrl,download_count:fallback.apk?.githubDownloadCount||0},url:"https://github.com/"+repo+"/releases",isArchive:(fallback.assetFilename||"").endsWith(".zip")};
+  }catch(e){console.warn("Release metadata fallback unavailable",e)}
+ }
  const published=Boolean(release),version=(release?.tag||"v3.5.0").replace(/^v/,"");
  $("#heroVersion").textContent=version;$("#releaseVersion").textContent=version;$("#releaseTag").textContent=release?.tag||"v3.5.0";
- $("#releaseNotes").textContent=release?.body?.trim()||"JARVIS PRO Android release. The public release asset is not available yet.";
+ $("#releaseNotes").textContent=release?.body?.trim()||"JARVIS PRO Android release.";
  $("#apkSize").textContent=release?size(release.asset.size):"37.25 MiB";$("#githubDownloads").textContent=release?fmt(release.asset.download_count):"—";
  $("#releaseStatus").textContent=published?"PUBLIC RELEASE AVAILABLE":"WAITING FOR PUBLISHED RELEASE";
  const btn=$("#downloadButton");
- if(published){btn.href=release.asset.browser_download_url;btn.textContent="Download APK ↓";btn.classList.remove("disabled");btn.removeAttribute("aria-disabled");btn.dataset.asset=release.asset.name;btn.dataset.version=release.tag;$("#downloadFeedback").textContent="Direct GitHub Release asset · "+size(release.asset.size);$("#releasePage").href=release.url||"https://github.com/"+repo+"/releases";}
- else{btn.href="#";btn.textContent="Release asset pending";btn.classList.add("disabled");btn.setAttribute("aria-disabled","true");$("#downloadFeedback").textContent="The APK is not published as a public GitHub Release asset yet. No broken download link is shown.";}
+ if(published){
+  btn.href=release.asset.browser_download_url;btn.textContent=release.isArchive?"Download APK package (.ZIP) ↓":"Download APK ↓";btn.classList.remove("disabled");btn.removeAttribute("aria-disabled");btn.dataset.asset=release.asset.name;btn.dataset.version=release.tag;
+  $("#downloadFeedback").textContent=release.isArchive?"GitHub Release ZIP · extract "+expectedApk+" before installing · "+size(release.asset.size):"Direct GitHub Release APK · "+size(release.asset.size);
+  $("#releasePage").href=release.url||"https://github.com/"+repo+"/releases";
+ }else{
+  btn.href="#";btn.textContent="Release asset pending";btn.classList.add("disabled");btn.setAttribute("aria-disabled","true");
+  $("#downloadFeedback").textContent="No compatible APK or APK archive was found in the latest public GitHub Release.";
+ }
  window.jarvisRelease={release,published,downloads:release?.asset?.download_count||0};
 }
 $("#copyHash").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("#sha256").textContent);$("#copyHash").textContent="Copied";setTimeout(()=>$("#copyHash").textContent="Copy checksum",1600)}catch(e){$("#copyHash").textContent="Select checksum to copy"}});
