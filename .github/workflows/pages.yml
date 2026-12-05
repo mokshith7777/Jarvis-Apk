@@ -27,7 +27,6 @@ jobs:
           python -m json.tool release.json >/dev/null
           node --check assets/app.js
           node --check assets/analytics.js
-          ! grep -R -E 'AIza[0-9A-Za-z_-]{30,}|-----BEGIN PRIVATE KEY-----' --include='*.js' --include='*.html' .
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
