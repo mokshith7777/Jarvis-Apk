@@ -1,26 +1,16 @@
 {
   "repository": "mokshith7777/Jarvis-Apk",
-  "tag": "v3.5.0",
   "version": "3.5.0",
   "versionCode": 2350,
-  "releaseDate": null,
-  "releaseNotes": "JARVIS PRO 3.5.0 ARM64 release. Follow the installation guide on the official portal.",
   "packageName": "com.mokshith.jarvis.ai",
-  "minSdk": 26,
   "minAndroid": "Android 8.0",
-  "targetSdk": 36,
+  "minSdk": 26,
   "targetAndroid": "Android 16",
-  "apk": {
-    "filename": "app-arm64-v8a.apk",
-    "abi": "arm64-v8a",
-    "sizeBytes": 39056322,
-    "sizeMiB": 37.25,
-    "url": "https://github.com/mokshith7777/Jarvis-Apk/releases/download/v3.5.0/app-arm64-v8a.apk",
-    "githubDownloadCount": null
-  },
+  "targetSdk": 36,
+  "abi": "arm64-v8a",
   "published": true,
   "assetFilename": "jarvis-pro-3.5.0-arm64-only.3.zip",
   "assetFormat": "zip",
-  "assetSizeBytes": 27424572,
-  "assetUrl": "https://github.com/mokshith7777/Jarvis-Apk/releases/download/Main/jarvis-pro-3.5.0-arm64-only.3.zip"
+  "assetUrl": "https://github.com/mokshith7777/Jarvis-Apk/releases/download/Main/jarvis-pro-3.5.0-arm64-only.3.zip",
+  "releaseNotes": "JARVIS PRO 3.5.0 ARM64 Android release. Extract the APK from the ZIP package before installation."
 }
