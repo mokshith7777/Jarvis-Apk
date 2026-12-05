@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function owner() { return request.auth != null && request.auth.token.email == 'mokshithreddy@gmail.com'; }
+  function validEvent() {
+   return request.resource.data.keys().hasOnly(['type','visitorId','uid','version','createdAt','asset','abi'])
+    && request.resource.data.type in ['page_view','engaged','download_click']
+    && request.resource.data.visitorId is string && request.resource.data.visitorId.size() > 5
+    && request.resource.data.version is string
+    && request.resource.data.createdAt == request.time;
+  }
+  match /events/{id} {
+   allow create: if request.resource.data.uid == (request.auth == null ? null : request.auth.uid) && validEvent();
+   allow read: if owner();
+   allow update, delete: if false;
+  }
+  match /visitors/{id} {
+   allow create, update: if id.size() > 5 && request.resource.data.visitorId == id
+     && request.resource.data.keys().hasOnly(['visitorId','firstSeenAt','lastSeenAt'])
+     && request.resource.data.lastSeenAt == request.time;
+   allow read: if owner();
+   allow delete: if false;
+  }
+  match /users/{uid} {
+   allow create, update: if request.auth != null && request.auth.uid == uid
+     && request.resource.data.keys().hasOnly(['email','displayName','firstVisitAt','lastVisitAt'])
+     && request.resource.data.email == request.auth.token.email
+     && request.resource.data.lastVisitAt == request.time;
+   allow read: if owner();
+   allow delete: if false;
+  }
+  match /downloads/{id} {
+   allow read: if owner();
+   allow create, update, delete: if false;
+  }
+ }
+}
