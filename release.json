@@ -1,0 +1,29 @@
+{
+  "repository": "mokshith7777/Jarvis-Apk",
+  "tag": "v3.5.0",
+  "version": "3.5.0",
+  "versionCode": 2350,
+  "releaseDate": null,
+  "releaseNotes": "Waiting for the public GitHub Release asset.",
+  "packageName": "com.mokshith.jarvis.ai",
+  "minSdk": 26,
+  "minAndroid": "Android 8.0",
+  "targetSdk": 36,
+  "targetAndroid": "Android 16",
+  "apk": {
+    "filename": "app-arm64-v8a.apk",
+    "abi": "arm64-v8a",
+    "sizeBytes": 39056322,
+    "sizeMiB": 37.25,
+    "sha256": "1b5b54f1426f8ac95fbc87b7b4d56188fed54998417cf4c038d4d0a6f75c9399",
+    "url": "https://github.com/mokshith7777/Jarvis-Apk/releases/download/v3.5.0/app-arm64-v8a.apk",
+    "githubDownloadCount": null
+  },
+  "signing": {
+    "certificateType": "Custom self-signed certificate; not the standard Android debug certificate",
+    "releaseKeyVerified": false,
+    "sha1": "1B:5D:2D:B9:A0:C5:6E:2C:6B:2C:6B:62:A2:DA:BC:3A:8C:C9:5D:0D",
+    "sha256": "5F:AB:0A:B1:97:D7:B7:C9:81:51:C6:4F:DF:1D:69:7A:80:95:0F:CF:C0:C6:F1:8D:A6:5A:99:6F:8B:CA:56:F4"
+  },
+  "published": false
+}
