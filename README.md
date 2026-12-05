@@ -9,14 +9,11 @@ Static website for JARVIS PRO Android releases. GitHub Pages only; APK files bel
 - Minimum Android: 8.0 / API 26
 - Target Android: 16 / API 36
 - ABI: `arm64-v8a`
-- APK size: 39,056,322 bytes (37.25 MiB)
-- SHA-256: `1b5b54f1426f8ac95fbc87b7b4d56188fed54998417cf4c038d4d0a6f75c9399`
-
-Signing-certificate fingerprints are intentionally not published on the public portal.
+- ABI: `arm64-v8a`
 
 ## Publish the APK
 
-A public GitHub Release is currently published under tag `Main` with `jarvis-pro-3.5.0-arm64-only.3.zip`. The portal detects either the raw APK or this ZIP archive through the GitHub Releases API. When the ZIP is downloaded, extract `app-arm64-v8a.apk` before installing. For future releases, prefer attaching the APK directly so visitors can install without extracting an archive.
+A public GitHub Release is currently published under tag `Main` with `jarvis-pro-3.5.0-arm64-only.3.zip`. The portal detects either the raw APK or a compatible release archive through the GitHub Releases API. When the ZIP is downloaded, extract `app-arm64-v8a.apk` before installing. For future releases, prefer attaching the APK directly so visitors can install without extracting an archive.
 
 ## GitHub Pages
 
@@ -35,7 +32,7 @@ No service-account key, private key, bot token, Cloud Functions, Firebase Hostin
 ## Repository security and maintenance
 
 - Do not commit APK binaries, signing keys, service-account JSON, or bot tokens.
-- Keep Play Protect enabled. Verify the downloaded APK checksum.
+- Keep Play Protect enabled. Download installers only from the official release portal.
 - An in-place Android update requires the same signing certificate as the installed app.
 - Review permission prompts in Android; only grant access needed for features you choose to use.
 - Support: mokshithreddy@gmail.com
