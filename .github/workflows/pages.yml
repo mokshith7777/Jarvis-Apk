@@ -25,8 +25,8 @@ jobs:
           test -s release.json
           test -s .nojekyll
           python -m json.tool release.json >/dev/null
-          node --check assets/app.js
-          node --check assets/analytics.js
+          node --input-type=module --check < assets/app.js
+          node --input-type=module --check < assets/analytics.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
