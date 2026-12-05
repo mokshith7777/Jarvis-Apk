@@ -12,7 +12,7 @@ Static website for JARVIS PRO Android releases. GitHub Pages only; APK files bel
 - APK size: 39,056,322 bytes (37.25 MiB)
 - SHA-256: `1b5b54f1426f8ac95fbc87b7b4d56188fed54998417cf4c038d4d0a6f75c9399`
 
-The certificate fingerprints shown on the site are extracted from the uploaded APK. The original keystore was not provided, so continuity with the intended release key is not verified.
+Signing-certificate fingerprints are intentionally not published on the public portal.
 
 ## Publish the APK
 
