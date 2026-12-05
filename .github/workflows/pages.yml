@@ -23,7 +23,7 @@ jobs:
           test -s assets/app.js
           test -s assets/analytics.js
           test -s release.json
-          test -s .nojekyll
+          test -f .nojekyll
           python -m json.tool release.json >/dev/null
       - uses: actions/upload-pages-artifact@v3
         with:
