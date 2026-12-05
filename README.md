@@ -1,27 +1,41 @@
-# Walk-In Studio Template
+# JARVIS PRO — Official Android Release Portal
 
-A mobile-first interactive 3D studio experience built with Vanilla Three.js, GSAP when available, and WebAudio.
+Static website for JARVIS PRO Android releases. GitHub Pages only; APK files belong in GitHub Releases, never in the website source tree.
 
-## Experience
-- Black monogram preloader and ember transition
-- Hallway entry gate with ON AIR sign, artwork, knock interaction, synthesized knock audio, and swinging door
-- Single WebGL canvas with room, lounge, workstation, canvas wall, bookcase, and Zone B
-- Drag-look navigation, camera station transitions, floor hotspots, mobile navigation
-- Day/night lighting toggle
-- Blobo violet orb and multi-step intake card
-- Three workstation displays with safe preview fallback and new-tab controls
-- Drawing canvas with color swatches, eraser, clear, and exit
-- Shelf demos: magic cards, puzzle cube, 3D printer, MIDI pads, mini cars
-- Piano tone demo, live digital clock, ember particles
+## Verified build metadata
 
-## Performance and safety
-- One renderer, pixel ratio capped at 2 (1.35 on mobile)
-- Touch-first interaction and HUD pointer isolation
-- CDN fallback for Three.js
-- Iframe embedding is not assumed; previews fall back to local cards
+- Package: `com.mokshith.jarvis.ai`
+- Version: `3.5.0` (version code `2350`)
+- Minimum Android: 8.0 / API 26
+- Target Android: 16 / API 36
+- ABI: `arm64-v8a`
+- APK size: 39,056,322 bytes (37.25 MiB)
+- SHA-256: `1b5b54f1426f8ac95fbc87b7b4d56188fed54998417cf4c038d4d0a6f75c9399`
 
-## Run
-Open the website on GitHub Pages. The project is static and does not require a backend.
+The certificate fingerprints shown on the site are extracted from the uploaded APK. The original keystore was not provided, so continuity with the intended release key is not verified.
 
-## Validation
-GitHub Actions checks HTML assets, workflow syntax, JavaScript syntax, HTTP staging, and runs a Chromium smoke test before deployment.
+## Publish the APK
+
+Create a public GitHub Release in this repository with tag `v3.5.0`, attach the exact file `app-arm64-v8a.apk`, and publish. The page automatically discovers the latest release asset through the GitHub Releases API and enables a direct asset download. The current portal intentionally keeps downloads disabled until that asset exists.
+
+## GitHub Pages
+
+The `.github/workflows/pages.yml` workflow deploys the repository root on every push to `main`. In Settings → Pages, select **GitHub Actions** as the deployment source. Expected URL: https://mokshith7777.github.io/Jarvis-Apk/
+
+## Firebase (optional, Spark plan)
+
+1. Add a Web app in Firebase project `jarvis-android77`.
+2. Copy its public web config into `firebase-config.js` (apiKey and appId are blank by default).
+3. Enable Google sign-in in Firebase Authentication and add `mokshith7777.github.io` to Authorized domains.
+4. Create Firestore and publish `firestore.rules`.
+5. Sign in with `mokshithreddy@gmail.com` for owner dashboard access.
+
+No service-account key, private key, bot token, Cloud Functions, Firebase Hosting, or Storage is required. Browser analytics are best-effort and cannot be tamper-proof without a trusted backend. No fake counts are displayed.
+
+## Repository security and maintenance
+
+- Do not commit APK binaries, signing keys, service-account JSON, or bot tokens.
+- Keep Play Protect enabled. Verify the downloaded APK checksum.
+- An in-place Android update requires the same signing certificate as the installed app.
+- Review permission prompts in Android; only grant access needed for features you choose to use.
+- Support: mokshithreddy@gmail.com
